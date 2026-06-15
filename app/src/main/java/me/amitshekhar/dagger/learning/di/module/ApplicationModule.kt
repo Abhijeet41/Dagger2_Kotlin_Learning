@@ -4,16 +4,19 @@ import android.content.Context
 import dagger.Module
 import dagger.Provides
 import me.amitshekhar.dagger.learning.MyApplication
-import me.amitshekhar.dagger.learning.data.local.FileStorageService
-import me.amitshekhar.dagger.learning.data.remote.HttpClient
 import me.amitshekhar.dagger.learning.di.ApplicationContext
-import me.amitshekhar.dagger.learning.di.DatabaseName
-import me.amitshekhar.dagger.learning.di.DatabaseVersion
-import me.amitshekhar.dagger.learning.di.NetworkApiKey
+import me.amitshekhar.dagger.learning.di.BaseUrl
+import okhttp3.OkHttpClient
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
 
+
 @Module
-class ApplicationModule(private val application: MyApplication) {
+class ApplicationModule (
+    private val application: MyApplication
+) {
 
     @ApplicationContext
     @Provides
@@ -21,28 +24,6 @@ class ApplicationModule(private val application: MyApplication) {
         return application
     }
 
-    @Singleton
-    @Provides
-    fun provideHttpClient(): HttpClient {
-        return HttpClient()
-    }
 
-    @Provides
-    @DatabaseName
-    fun provideDatabaseName(): String = "dummy_db"
-
-    @Provides
-    @DatabaseVersion
-    fun provideDatabaseVersion(): Int = 1
-
-    @Provides
-    @NetworkApiKey
-    fun provideApiKey(): String = "SOME_API_KEY"
-
-    @Singleton
-    @Provides
-    fun provideFileStorageService(): FileStorageService {
-        return FileStorageService()
-    }
 
 }

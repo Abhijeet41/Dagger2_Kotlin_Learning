@@ -1,24 +1,14 @@
 package me.amitshekhar.dagger.learning
 
 import android.app.Application
-
-import me.amitshekhar.dagger.learning.data.local.DatabaseService
-import me.amitshekhar.dagger.learning.data.remote.NetworkService
 import me.amitshekhar.dagger.learning.di.component.ApplicationComponent
 import me.amitshekhar.dagger.learning.di.component.DaggerApplicationComponent
 import me.amitshekhar.dagger.learning.di.module.ApplicationModule
-
-import javax.inject.Inject
+import me.amitshekhar.dagger.learning.di.module.NetworkModule
 
 class MyApplication : Application() {
 
     lateinit var applicationComponent: ApplicationComponent
-
-    @Inject
-    lateinit var networkService: NetworkService
-
-    @Inject
-    lateinit var databaseService: DatabaseService
 
     override fun onCreate() {
         super.onCreate()
@@ -29,8 +19,8 @@ class MyApplication : Application() {
         applicationComponent = DaggerApplicationComponent
             .builder()
             .applicationModule(ApplicationModule(this))
+            .networkModule(NetworkModule())
             .build()
         applicationComponent.inject(this)
     }
-
 }

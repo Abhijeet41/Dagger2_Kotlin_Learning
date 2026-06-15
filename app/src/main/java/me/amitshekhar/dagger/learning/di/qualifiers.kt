@@ -21,3 +21,7 @@ annotation class DatabaseVersion
 @Qualifier
 @Retention(AnnotationRetention.BINARY)
 annotation class NetworkApiKey
+
+@Qualifier
+@Retention(AnnotationRetention.BINARY)
+annotation class BaseUrl
